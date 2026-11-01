@@ -1,0 +1,27 @@
+{
+  "_doc": "예시 설정. write: 쓰기 허용 경로(접두사, '/'로 끝나면 디렉터리). readonly가 write보다 우선한다. required_reading은 glob이며, 해당 파일 sha256이 `coord.py read`로 기록되기 전에는 쓰기가 차단된다. manifests는 audit이 무결성을 검사할 sha256 매니페스트 목록이다.",
+  "agents": {
+    "A0": {"name": "ORCH", "write": ["coord/", "docs/", ".claude/", ".gitignore", "README.md"]},
+    "A1": {"name": "KNOW", "write": ["knowledge/"]},
+    "A2": {"name": "INTEG", "write": ["integ/", "deploy/", "pyproject.toml", "uv.lock", ".python-version"]},
+    "A3": {"name": "BRAIN", "write": ["agent/"]},
+    "A4": {"name": "TEST", "write": ["tests/"]},
+    "A5": {"name": "ANALYST", "write": ["analysis/"]},
+    "A6": {"name": "GATE", "write": ["release/"]}
+  },
+  "readonly": ["originals/"],
+  "required_reading": {
+    "A0": ["README.md"],
+    "A1": ["README.md"],
+    "A2": ["README.md"],
+    "A3": ["README.md"],
+    "A4": ["README.md"],
+    "A5": ["README.md"],
+    "A6": ["README.md"]
+  },
+  "contracts": {
+    "C1": "A3"
+  },
+  "manifests": [],
+  "board_admin": ["A0", "SETUP"]
+}
